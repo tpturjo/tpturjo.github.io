@@ -13,11 +13,21 @@ type VideoAction = {
   caption: string;
 };
 
-type MediaPreview = {
+type VideoPreview = {
   title: string;
   videoId: string;
   embedSrc?: string;
 };
+
+type StillPreview = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  frameClassName: string;
+};
+
+type MediaPreview = VideoPreview | StillPreview;
 
 type SpotlightProject = {
   index: string;
@@ -87,6 +97,17 @@ const spotlightProjects: SpotlightProject[] = [
       { label: "GitHub", href: "https://github.com/tpturjo/ai-employee-scheduler", tone: "forest" },
     ],
   },
+  {
+    index: "03 · Database Engineering · Relational Modelling · 2025",
+    name: "Child Welfare Database System",
+    tagline: "“Connecting complex child-welfare data through a structured relational model.”",
+    description:
+      "Designed a normalized relational database connecting information about child labour, education, NGOs, regions, and local crises. The project used ER modelling, relationship and cardinality design, referential integrity, SQL querying, and a PHP/MySQL interface for creating, updating, exploring, and retrieving records.",
+    tags: ["MySQL", "SQL", "PHP", "ER Modelling"],
+    links: [
+      { label: "GitHub", href: "https://github.com/fazoha/Child-Labour-Database-Comp-4754", tone: "forest" },
+    ],
+  },
 ];
 
 const LAST_FIRE_VIDEO_ID = "qAjsH7YrajQ";
@@ -96,9 +117,31 @@ function youtubeEmbedUrl(videoId: string) {
   return `https://www.youtube-nocookie.com/embed/${videoId}`;
 }
 
+/** Add a "Demo ▶" VideoAction here when a public demo URL exists. It renders before GitHub. */
+const oilSpillDemo: VideoAction[] = [];
+
 const selectedProjects: SelectedProject[] = [
   {
-    index: "03 · Game Development · Interactive Systems · 2025",
+    index: "04 · Applied AI · Computer Vision · 2026",
+    name: "Oil Spill Segmentation",
+    tagline: "“From a drone photograph to a pixel-level map of where the oil is.”",
+    description:
+      "Built an application that classifies every pixel of a drone photograph as background, oil, other or water, highlights predicted oil in pink and reports oil coverage. I trained and compared two U-Net configurations in PyTorch, selected a fine-tuned ResNet-18 model by validation oil IoU, and reached 0.9094 oil IoU and 0.9525 Dice on 254 held-out test images. The selected model is exported to ONNX and served for CPU inference through FastAPI to a React interface, with the API containerized in Docker and covered by 11 automated tests.",
+    tags: ["PyTorch", "ONNX Runtime", "FastAPI", "React", "Docker"],
+    media: {
+      src: "/projects/oil-spill/app-screenshot.png",
+      alt: "Oil spill segmentation app showing an original drone photo next to the same photo with predicted oil highlighted in pink, with 20.8% oil coverage.",
+      width: 960,
+      height: 964,
+      frameClassName: "bg-[#e7eef0]",
+    },
+    actions: [
+      ...oilSpillDemo,
+      { label: "GitHub", href: "https://github.com/tpturjo/oil-spill-segmentation", tone: "forest" },
+    ],
+  },
+  {
+    index: "05 · Game Development · Interactive Systems · 2025",
     name: "One Man Army",
     tagline: "“A complete top-down action game engineered without a commercial game engine.”",
     description:
@@ -120,18 +163,7 @@ const selectedProjects: SelectedProject[] = [
     ],
   },
   {
-    index: "04 · Database Engineering · Relational Modelling · 2025",
-    name: "Child Welfare Database System",
-    tagline: "“Connecting complex child-welfare data through a structured relational model.”",
-    description:
-      "Designed a normalized relational database connecting information about child labour, education, NGOs, regions, and local crises. The project used ER modelling, relationship and cardinality design, referential integrity, SQL querying, and a PHP/MySQL interface for creating, updating, exploring, and retrieving records.",
-    tags: ["MySQL", "SQL", "PHP", "ER Modelling"],
-    actions: [
-      { label: "GitHub", href: "https://github.com/fazoha/Child-Labour-Database-Comp-4754", tone: "forest" },
-    ],
-  },
-  {
-    index: "05 · Behavioural AI · Autonomous Systems · 2025",
+    index: "06 · Behavioural AI · Autonomous Systems · 2025",
     name: "The Last Fire: Horizon’s Reach",
     tagline:
       "“A browser-based survival game where autonomous creatures react to the player and environment.”",
@@ -152,7 +184,7 @@ const selectedProjects: SelectedProject[] = [
     ],
   },
   {
-    index: "06 · Data Analytics · Trend Analysis · 2024",
+    index: "07 · Data Analytics · Trend Analysis · 2024",
     name: "Community Gym Insights Dashboard",
     tagline:
       "“Exploring how a community fitness facility is used through data and interactive visualization.”",
@@ -180,7 +212,7 @@ const selectedProjects: SelectedProject[] = [
 
 const additionalProjects: AdditionalProject[] = [
   {
-    index: "07 · Collaborative Software Development · 2023",
+    index: "08 · Collaborative Software Development · 2023",
     name: "Performance Review Web Application",
     description:
       "Team-built review platform used to practise the complete software-development lifecycle: requirements, sprint planning, Scrum, Kanban, UML, code reviews, testing, QA, and iterative releases, implemented with Python, Bottle, and SQLite.",
@@ -194,7 +226,7 @@ const additionalProjects: AdditionalProject[] = [
     ],
   },
   {
-    index: "08 · Backend Engineering · 2024",
+    index: "09 · Backend Engineering · 2024",
     name: "Stock Trading Game",
     description:
       "Full-stack virtual trading game using real stock-price data, REST APIs, authentication, game sessions, virtual portfolios, and transaction logic. Built with Node.js and Express using MVC architecture, with 26 unit tests covering core trading and application behaviour.",
@@ -210,7 +242,7 @@ const additionalProjects: AdditionalProject[] = [
     links: [{ label: "GitHub", href: "https://github.com/tpturjo/Stock-Trading-game", tone: "forest" }],
   },
   {
-    index: "09 · Game Systems · 2024",
+    index: "10 · Game Systems · 2024",
     name: "Apódosi",
     description:
       "Feature-rich 2D RPG developed as a team project. My work focused on collision response, animation, camera behaviour, particle effects, and UI/HUD systems while contributing to the integration of the game’s broader combat, physics, abilities, and visual systems.",
@@ -226,7 +258,7 @@ const additionalProjects: AdditionalProject[] = [
     links: [],
   },
   {
-    index: "10 · Object-Oriented Programming · 2022",
+    index: "11 · Object-Oriented Programming · 2022",
     name: "Simple ATM Application",
     description:
       "Desktop ATM simulation built around object-oriented design, separating accounts, transactions, and interface behaviour through encapsulation, inheritance, abstraction, and polymorphism with a Java Swing interface.",
@@ -546,7 +578,31 @@ function VideoButton({ action }: { action: VideoAction }) {
   );
 }
 
+function isStillPreview(media: MediaPreview): media is StillPreview {
+  return "src" in media;
+}
+
 function MediaFrame({ media }: { media: MediaPreview }) {
+  if (isStillPreview(media)) {
+    return (
+      <div
+        className={`mb-space-md overflow-hidden rounded border border-border-hairline ${media.frameClassName}`}
+      >
+        {/* Plain img: local public files must stay available on static GitHub Pages. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={media.src}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          decoding="async"
+          loading="lazy"
+          className="block aspect-video w-full object-contain object-center"
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="mb-space-md overflow-hidden rounded border border-border-hairline bg-surface-subtle">
       <iframe

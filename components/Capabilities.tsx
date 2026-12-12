@@ -5,7 +5,7 @@ const capabilities = [
     description:
       "Build and maintain software across backend, full-stack, and web environments, with experience working on APIs, application architecture, testing, authentication, external integrations, and production-facing systems.",
     technologies:
-      "Python · JavaScript · TypeScript · Node.js · Express · React · REST APIs · HTML · CSS · Tailwind CSS · Vite · PHP",
+      "Python · JavaScript · TypeScript · Node.js · Express · React · REST APIs · HTML · CSS · Tailwind CSS · Vite · PHP · FastAPI",
   },
   {
     index: "02 / AI & Data",
@@ -13,7 +13,7 @@ const capabilities = [
     description:
       "Develop applied AI and data-driven systems that combine machine learning, NLP, data processing, analysis, and visualization with practical application logic.",
     technologies:
-      "Python · scikit-learn · spaCy · Pandas · NumPy · Jupyter · NLP · Machine Learning · Data Analysis · Data Visualization",
+      "Python · scikit-learn · spaCy · Pandas · NumPy · Jupyter · NLP · Machine Learning · Data Analysis · Data Visualization · PyTorch · Computer Vision · Semantic Segmentation · ONNX",
   },
   {
     index: "03 / Data Systems",
@@ -45,7 +45,7 @@ const capabilities = [
     description:
       "Work within collaborative development processes involving planning, version control, reviews, testing, documentation, and iterative delivery.",
     technologies:
-      "Git · GitHub · GitLab · Agile · Scrum · Kanban · Code Review · Pull Requests · UML · Unit Testing · API Testing · Postman · Linux",
+      "Git · GitHub · GitLab · Agile · Scrum · Kanban · Code Review · Pull Requests · UML · Unit Testing · API Testing · Postman · Linux · Docker · pytest · Jira · Trello",
   },
 ];
 

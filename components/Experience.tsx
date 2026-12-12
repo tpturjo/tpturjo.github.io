@@ -84,6 +84,7 @@ const featured: FeaturedRole[] = [
       "Python",
       "Jupyter",
       "Automation",
+      "Trello",
     ],
   },
 ];
