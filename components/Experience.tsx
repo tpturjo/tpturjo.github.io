@@ -146,7 +146,7 @@ const technical: TechnicalRole[] = [
   {
     organization: "Memorial University of Newfoundland",
     context: "Department of Biochemistry",
-    title: "Data Analysis",
+    title: "Research Assistant (Data Analysis)",
     dates: "May 2024 to August 2024",
     datesMuted: true,
     arrangement: "Seasonal · Hybrid",
